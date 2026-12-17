@@ -133,30 +133,64 @@
   </div>
 </div>
 
+<!-- Tab Content 2026~2027 -->
+<div class="tab-content" id="tab-2026">
+  <div class="flex-container">
 
+    <!-- Kaneko -->
+    <div class="block_03">
+      <div class="name-tag"><h3>金子</h3></div>
+      <img src="img/kaneko.jpg" width="150" height="150">
+      <p>(2026~2027) 情報学部4年生。</p>
+      <a href="kaneko.html">
+        <input type="button" value="Details">
+      </a>
+    </div>
+
+    <!-- Kondo -->
+    <div class="block_03">
+      <div class="name-tag"><h3>近藤</h3></div>
+      <img src="img/kondo.jpg" width="150" height="150">
+      <p>(2026~2027) 情報学部4年生。</p>
+      <a href="kondo.html">
+        <input type="button" value="Details">
+      </a>
+    </div>
+
+    <!-- Ishii -->
+    <div class="block_03">
+      <div class="name-tag"><h3>石井</h3></div>
+      <img src="img/ishii.jpg" width="150" height="150">
+      <p>(2026~2027) 情報学部4年生。</p>
+      <a href="ishii.html">
+        <input type="button" value="Details">
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+  
 <script>
   function showTab(tabId) {
+    const target = document.getElementById(tabId);
+    if (!target) return;
+
     const tabs = document.querySelectorAll('.tab-content');
     tabs.forEach(tab => tab.classList.remove('active'));
 
-    document.getElementById(tabId).classList.add('active');
-  }
-
-  function showTab(tabId) {
-    const tabs = document.querySelectorAll('.tab-content');
-    tabs.forEach(tab => tab.classList.remove('active'));
-
-    document.getElementById(tabId).classList.add('active');
+    target.classList.add('active');
   }
 
   window.addEventListener('load', () => {
-    const hash = window.location.hash.substring(1); // '#tab-2025' → 'tab-2025'
+    const hash = window.location.hash.substring(1);
     if (hash) {
       showTab(hash);
     }
   });
 </script>
-
 </body>
 </html>
 
