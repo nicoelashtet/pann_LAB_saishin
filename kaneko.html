@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>実習と研究</title>
+
+    <style>
+      /* 全体設定 */
+      body {
+        font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        background-color: #f8fafc;
+        margin: 0;
+        color: #334155;
+        line-height: 1.6;
+      }
+
+      /* ヘッダータイトル */
+      .mn {
+        text-align: center;
+        padding: 80px 20px 40px;
+        background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+      }
+
+      .mn h2 {
+        font-size: 2.8rem;
+        letter-spacing: 0.1em;
+        font-weight: 800;
+        color: #1e293b;
+        margin: 0;
+        position: relative;
+        display: inline-block;
+      }
+
+      .mn h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: #3b82f6;
+        border-radius: 2px;
+      }
+
+      /* メインコンテナ */
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px 100px;
+      }
+
+      /* タブメニュー */
+      .tabs {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 40px 0;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        padding: 12px 28px;
+        border: 1px solid #e2e8f0;
+        background: white;
+        color: #64748b;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      }
+
+      .tab-btn:hover {
+        border-color: #3b82f6;
+        color: #3b82f6;
+        transform: translateY(-2px);
+      }
+
+      .tab-btn.active {
+        background: #3b82f6;
+        color: white;
+        border-color: #3b82f6;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      }
+
+      /* セクションカード */
+      .section-block {
+        background: white;
+        border-radius: 24px;
+        padding: 45px;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04);
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .section-block h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0 0 8px 0;
+        display: flex;
+        align-items: center;
+      }
+
+      .section-block h1::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 1.5rem;
+        background: #3b82f6;
+        margin-right: 15px;
+        border-radius: 10px;
+      }
+
+      .section-block h2 {
+        font-size: 1.4rem;
+        color: #3b82f6;
+        margin: 0 0 30px 21px;
+        font-weight: 600;
+      }
+
+      /* 見出しスタイル */
+      h3 {
+        font-size: 1.1rem;
+        color: #1e293b;
+        margin-top: 35px;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f1f5f9;
+        display: flex;
+        align-items: center;
+        background: none; /* 元の背景をリセット */
+      }
+
+      h3::before {
+        content: "▹";
+        margin-right: 8px;
+        color: #3b82f6;
+        font-weight: bold;
+      }
+
+      p {
+        padding: 0 5px;
+        color: #475569;
+        font-size: 1.05rem;
+      }
+
+      /* ポスター・PDFエリア */
+      .poster {
+        margin: 40px 0;
+        padding: 20px;
+        background: #f8fafc;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      object {
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      }
+
+      /* ダウンロードボタン */
+      a.download-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 32px;
+        background: #ffffff;
+        color: #3b82f6;
+        border: 2px solid #3b82f6;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.2s;
+      }
+
+      a.download-btn:hover {
+        background: #3b82f6;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+      }
+
+      /* PDF Viewer */
+      #pdf-container-final, #pdf-container-thesis {
+        text-align: center;
+        margin: 40px 0;
+      }
+
+      #pdf-viewer-final, #pdf-viewer-thesis {
+        width: 100%;
+        max-width: 850px;
+        height: auto;
+        background: #eee;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        display: block;
+        margin: 0 auto;
+      }
+
+      .pdf-controls {
+        margin-top: 20px;
+        background: #1e293b;
+        padding: 10px 25px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        color: white;
+      }
+
+      .pdf-btn {
+        padding: 6px 16px;
+        background: #334155;
+        border: none;
+        color: #f8fafc;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 14px;
+      }
+
+      .pdf-btn:hover {
+        background: #475569;
+      }
+
+      .page-info {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* 戻るボタン */
+      .back-button {
+        margin-top: 80px;
+        text-align: center;
+        padding-bottom: 80px;
+      }
+
+      .back-button a {
+        text-decoration: none;
+      }
+
+      input[type="button"] {
+        background: #1e293b;
+        color: white;
+        border: none;
+        padding: 16px 40px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      }
+
+      input[type="button"]:hover {
+        background: #334155;
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      /* タブ切り替え表示（JS用） */
+      .tab-content {
+        display: none !important;
+      }
+      .tab-content.active {
+        display: block !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="mn">
+      <h2>実習と研究</h2>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-target="intern1">実習 I</button>
+      <button class="tab-btn" data-target="intern2">実習 II</button>
+      <button class="tab-btn" data-target="zemi">ゼミ中間発表</button>
+      <button class="tab-btn" data-target="zemi-final">ゼミ最終発表</button>
+    </div>
+
+    <div class="container">
+
+      <div class="section-block tab-content active" id="intern1">
+        <h1>実習I 企業先</h1>
+        <h2>ミロク情報サービス</h2>
+
+        <h3>テーマ</h3>
+        <p>社員登録のWebアプリケーション開発</p>
+
+        <h3>実習内容</h3>
+        <p>社員情報を管理するWebアプリケーション開発<br>
+          ・要件定義→外部設計→プログラミング→単体テスト<br>
+          ・要件定義書をもとに外部設計書を作成し、プログラミングを行なった。<br>
+          ・企業の方々と担当教授に最終成果を報告<br>
+        </p>
+
+        <h3>使用技術</h3>
+        <p>フロントエンド：React / バックエンド：C#</p>
+
+        <h3>ポスター</h3>
+        <div class="poster">
+           <object data="img/2024臨地Iポスター_株式会社ミロク情報サービス.pdf" type="application/pdf" width='100%' height='700px'></object>
+          <a href="img/2024臨地Iポスター_株式会社ミロク情報サービス.pdf" download class="download-btn">PDF Download</a>
+        </div>
+      </div>
+
+      <div class="section-block tab-content" id="intern2">
+        <h1>実習II 企業先</h1>
+        <h2>情報技術センター</h2>
+
+        <h3>テーマ</h3>
+        <p>新人研修のサポート、新人研修の改善案提示</p>
+
+        <h3>実習内容</h3>
+        <p>
+          ・新入社員と新人研修を受講<br>
+          ・基本情報技術者試験の対策やJava等のプログラム学習の補助<br>
+          ・課題解決のための成果物(プロトタイプ)作成
+        </p>
+
+        <h3>実習の取り組み</h3>
+        <p>
+          ・SEプレゼン会の傍聴<br>
+          ・IT基礎教育から応用知識まで幅広く実施<br>
+          ・新入社員の皆様へアンケート実施<br>
+        </p>
+
+        <h3>ポスター</h3>
+        <div class="poster">
+           <object data="img/2025臨地IIポスター_情報技術センター.pdf" type="application/pdf" width='100%' height='700px'></object>
+          <a href="img/2025臨地IIポスター_情報技術センター.pdf" download class="download-btn">PDF Download</a>
+        </div>
+      </div>
+
+      <div class="section-block tab-content" id="zemi">
+        <h1>ゼミ研究 中間発表</h1>
+
+        <h3>テーマ</h3>
+        <p>弥彦神社を舞台にした3D/VRゲームの開発, 教育コンテンツの提案</p>
+
+        <h3>研究目的</h3>
+        <p>学校や観光施設では、文章・写真・映像を使って地域の歴史や文化を伝えることが多い。文章を読むだけの学習では受け身になりやすく、興味を持ちにくかったり、学んだ内容が記憶に残りにくかったりすることがある。</p>
+        <p>そこで、弥彦神社を舞台に、境内の探索やクイズ、報酬を通じて、建造物の由緒や地域の伝承を主体的に学べる3D/VRゲームを開発し、教育コンテンツとして提案する。プレイの楽しさ・没入感・学習意欲を評価し、プレイ前後の知識テストで弥彦神社に関する理解や記憶に変化があるかを調べる。また、PCとVR機器の両方で、ブラウザから遊ぶ際の操作性を確認する。</p>
+
+        <h3>発表資料</h3>
+        <div class="poster">
+          <object data="img/20123013_中間発表_金子空馬_完成版.pdf" type="application/pdf" width="100%" height="700" aria-label="ゼミ研究 中間発表の発表資料">
+            <p><a href="img/20123013_中間発表_金子空馬_完成版.pdf">発表資料（PDF）を開く</a></p>
+          </object>
+          <a href="img/20123013_中間発表_金子空馬_完成版.pdf" download class="download-btn">PDF Download</a>
+        </div>
+      </div>
+
+      <div class="section-block tab-content" id="zemi-final">
+        <h1>ゼミ研究 最終発表</h1>
+
+        <h3>テーマ</h3>
+        <p>未設定</p>
+
+        <h3>研究目的</h3>
+        <p>未設定</p>
+
+        <h3>発表資料</h3>
+        <div id="pdf-container-final">
+          <canvas id="pdf-viewer-final"></canvas>
+          <div class="pdf-controls">
+            <button class="pdf-btn" id="prev-final">◀ Prev</button>
+            <span class="page-info"><span id="page-num-final"></span> / <span id="page-count-final"></span></span>
+            <button class="pdf-btn" id="next-final">Next ▶</button>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 60px;">最終論文</h3>
+        <div id="pdf-container-thesis">
+          <canvas id="pdf-viewer-thesis"></canvas>
+          <div class="pdf-controls">
+            <button class="pdf-btn" id="prev-thesis">◀ Prev</button>
+            <span class="page-info"><span id="page-num-thesis"></span> / <span id="page-count-thesis"></span></span>
+            <button class="pdf-btn" id="next-thesis">Next ▶</button>
+          </div>
+        </div>
+        <div class="poster">
+          <a href="" download class="download-btn">PDF Download</a>
+        </div>
+      </div>
+
+      <div class="back-button">
+        <a href="https://nicoelashtet.github.io/pann_LAB_saishin/index.html">
+          <input type="button" value="Back to Lab / 研究室に戻る" />
+        </a>
+      </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script>
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-target");
+          tabButtons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          tabContents.forEach(c => {
+            if (c.id === target) {
+              c.classList.add("active");
+            } else {
+              c.classList.remove("active");
+            }
+          });
+
+          if (target === "zemi-final") {
+            setTimeout(() => {
+              initPdf("final"); renderPdfPage("final", pdfManagers.final.pageNum);
+              initPdf("thesis"); renderPdfPage("thesis", pdfManagers.thesis.pageNum);
+            }, 100);
+          }
+        });
+      });
+
+      /* PDF.js 設定 */
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+
+      const pdfManagers = {
+        final: { url: "", canvasId: "pdf-viewer-final", pageNumId: "page-num-final", pageCountId: "page-count-final", prevBtnId: "prev-final", nextBtnId: "next-final", doc: null, pageNum: 1, loaded: false },
+        thesis: { url: "", canvasId: "pdf-viewer-thesis", pageNumId: "page-num-thesis", pageCountId: "page-count-thesis", prevBtnId: "prev-thesis", nextBtnId: "next-thesis", doc: null, pageNum: 1, loaded: false }
+      };
+
+      function initPdf(key) {
+        const manager = pdfManagers[key];
+        if (manager.loaded || !manager.url) return;
+        pdfjsLib.getDocument(manager.url).promise.then((pdf) => {
+          manager.doc = pdf;
+          document.getElementById(manager.pageCountId).textContent = pdf.numPages;
+          renderPdfPage(key, manager.pageNum);
+          manager.loaded = true;
+        }).catch(err => console.log(`${key} PDF URL is empty or invalid.`));
+      }
+
+      function renderPdfPage(key, num) {
+        const manager = pdfManagers[key];
+        if (!manager.doc) return;
+        manager.doc.getPage(num).then((page) => {
+          const canvas = document.getElementById(manager.canvasId);
+          const ctx = canvas.getContext("2d");
+          const viewport = page.getViewport({ scale: 1.0 });
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+          page.render({ canvasContext: ctx, viewport: viewport });
+          document.getElementById(manager.pageNumId).textContent = num;
+        });
+      }
+
+      Object.keys(pdfManagers).forEach(key => {
+        const m = pdfManagers[key];
+        document.getElementById(m.prevBtnId)?.addEventListener("click", () => { if (m.pageNum <= 1) return; m.pageNum--; renderPdfPage(key, m.pageNum); });
+        document.getElementById(m.nextBtnId)?.addEventListener("click", () => { if (!m.doc || m.pageNum >= m.doc.numPages) return; m.pageNum++; renderPdfPage(key, m.pageNum); });
+      });
+    </script>
+  </body>
+</html>
