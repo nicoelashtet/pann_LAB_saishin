@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="実習と研究の成果をまとめたポートフォリオページ">
+  <title>実習と研究</title>
+
+  <style>
+/* =====================================================
+   実習と研究 — 大学生ポートフォリオ(研究紹介)
+   白基調 × ネビー・ブルーアクセント / 落ち着いた学術的デザイン
+   ===================================================== */
+
+:root {
+  --navy: #1e3a5f;        /* メインアクセント(見出し・強調) */
+  --navy-deep: #16304f;   /* ホバー・濃色 */
+  --blue: #2563eb;        /* リンク・操作要素 */
+  --blue-soft: #dbe4f0;   /* 薄い強調背景 */
+  --ink: #1f2937;         /* 本文 */
+  --ink-sub: #4b5563;     /* 補助テキスト */
+  --line: #dfe3e8;        /* 枠線 */
+  --bg: #f6f7f9;          /* ページ背景 */
+  --card: #ffffff;        /* カード背景 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.9;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ▼ ページヘッダー */
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px 24px 26px;
+}
+
+.page-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Yu Mincho Contact", "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  margin: 0 0 6px;
+  padding-left: 16px;
+  border-left: 5px solid var(--navy);
+  line-height: 1.35;
+}
+
+.page-sub {
+  margin: 0 0 0 21px;
+  color: var(--ink-sub);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+}
+
+/* ▼ コンテナ */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+}
+
+/* ▼ タブ(下線型) */
+.tabs {
+  border-bottom: 1px solid var(--line);
+  margin-top: 8px;
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  justify-content: flex-start;
+}
+
+.tab-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 14px 2px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink-sub);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover {
+  color: var(--navy);
+}
+
+.tab-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.tab-btn[aria-selected="true"] {
+  color: var(--navy);
+  font-weight: 600;
+  border-bottom-color: var(--navy);
+}
+
+/* ▼ パネル(カード) */
+.panel {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
+  padding: 40px 44px 44px;
+  margin: 32px 0 0;
+}
+
+.panel.active {
+  display: block;
+}
+
+/* ▼ 見出し */
+.panel h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 4px;
+  padding-left: 14px;
+  border-left: 4px solid var(--navy);
+  line-height: 1.4;
+}
+
+.panel h2 {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 2px 0 0 18px;
+  line-height: 1.6;
+}
+
+.panel h3 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--navy);
+  margin: 38px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel h3.mt-lg {
+  margin-top: 48px;
+}
+
+.panel h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 26px 0 8px;
+}
+
+.panel p {
+  margin: 0.3em 0;
+  color: var(--ink);
+}
+
+.panel ul {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.panel ul li {
+  margin-bottom: 4px;
+}
+
+.panel a {
+  color: var(--blue);
+}
+
+/* ▼ 自己紹介(PROFILE) */
+.profile-table {
+  width: 100%;
+  max-width: 560px;
+  border-collapse: collapse;
+  margin: 24px 0 8px;
+}
+
+.profile-table th,
+.profile-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.profile-table th {
+  width: 7em;
+  color: var(--ink-sub);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* ▼ 学会発表(学会情報テーブル) */
+.conf-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 8px;
+  font-size: 14.5px;
+}
+
+.conf-table th,
+.conf-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.conf-table th {
+  width: 8em;
+  color: var(--ink-sub);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ▼ アブストラクト箱 */
+.abstract-box {
+  border: 1px solid var(--blue-soft);
+  background: #f8fafd;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin: 18px 0 8px;
+}
+
+.abstract-box h4 {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+
+.abstract-title {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.abstract-authors {
+  font-size: 13.5px;
+  color: var(--ink-sub);
+}
+
+.abstract-box .keywords {
+  font-size: 13px;
+  color: var(--ink-sub);
+}
+
+/* ▼ 図(ポスター・スライド・表紙) */
+.figure-frame {
+  margin: 20px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 14px;
+  text-align: center;
+}
+
+.figure-frame img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.figure-frame a {
+  display: block;
+}
+
+.figure-frame a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.poster {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 6px 0 4px;
+}
+
+/* ▼ ダウンロードボタン(輪郭型) */
+.download-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 9px 26px;
+  border: 1px solid var(--navy);
+  border-radius: 5px;
+  color: var(--navy);
+  background: var(--card);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.download-btn:hover,
+.download-btn:focus-visible {
+  background: var(--navy);
+  color: #fff;
+  outline: none;
+}
+
+/* ▼ 戻るリンク */
+.back-button {
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.back-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 14.5px;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+/* ▼ レスポンシブ */
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  .site-header-inner {
+    padding: 32px 18px 20px;
+  }
+
+  .page-title {
+    font-size: 25px;
+    padding-left: 12px;
+    border-left-width: 4px;
+  }
+
+  .page-sub {
+    margin-left: 16px;
+  }
+
+  .container {
+    padding: 0 16px 56px;
+  }
+
+  .tab-list {
+    gap: 2px 18px;
+  }
+
+  .tab-btn {
+    padding: 12px 2px 10px;
+    font-size: 13.5px;
+  }
+
+  .panel {
+    padding: 26px 20px 30px;
+    margin-top: 22px;
+  }
+
+  .panel h1 {
+    font-size: 20px;
+  }
+
+  .panel h2 {
+    margin-left: 16px;
+    font-size: 15px;
+  }
+
+  .panel h3 {
+    margin-top: 30px;
+  }
+
+  .profile-table th,
+  .conf-table th {
+    width: 6em;
+    padding: 9px 8px;
+  }
+
+  .profile-table td,
+  .conf-table td {
+    padding: 9px 8px;
+  }
+
+  .abstract-box {
+    padding: 14px 16px;
+  }
+}
+
+/* ▼ 学会発表タブ: 左寄せ・読みやすさ改善(このタブのみに適用) */
+#conf {
+  text-align: left;
+}
+
+#conf .conf-table th,
+#conf .conf-table td,
+#conf .abstract-box,
+#conf p,
+#conf ul,
+#conf ol,
+#conf li {
+  text-align: left;
+}
+
+#conf .conf-table th,
+#conf .conf-table td {
+  line-height: 1.7;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+#conf .abstract-box {
+  line-height: 2;
+}
+
+#conf .figure-frame figcaption,
+#conf .figure-frame .figure-caption {
+  text-align: left;
+}
+
+/* モバイル: 学会情報テーブルを縦積みに */
+@media (max-width: 640px) {
+  #conf .conf-table th,
+  #conf .conf-table td {
+    display: block;
+    width: 100%;
+    white-space: normal;
+  }
+
+  #conf .conf-table th {
+    padding-bottom: 2px;
+    font-size: 12.5px;
+  }
+
+  #conf .conf-table td {
+    padding-top: 2px;
+    padding-bottom: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <h1 class="page-title">実習と研究</h1>
+      <p class="page-sub">実習とゼミ研究の取り組み</p>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ▼ タブ -->
+    <nav class="tabs">
+      <div role="tablist" aria-label="実習と研究のタブ" class="tab-list">
+        <button class="tab-btn" id="tab-profile" role="tab" aria-selected="true" aria-controls="profile" tabindex="0" data-panel="profile">自己紹介</button>
+        <button class="tab-btn" id="tab-intern1" role="tab" aria-selected="false" aria-controls="intern1" tabindex="-1" data-panel="intern1">実習 I</button>
+        <button class="tab-btn" id="tab-intern2" role="tab" aria-selected="false" aria-controls="intern2" tabindex="-1" data-panel="intern2">実習 II</button>
+        <button class="tab-btn" id="tab-zemi" role="tab" aria-selected="false" aria-controls="zemi" tabindex="-1" data-panel="zemi">ゼミ中間発表</button>
+        <button class="tab-btn" id="tab-zemi-final" role="tab" aria-selected="false" aria-controls="zemi-final" tabindex="-1" data-panel="zemi-final">ゼミ最終発表</button>
+        <button class="tab-btn" id="tab-conf" role="tab" aria-selected="false" aria-controls="conf" tabindex="-1" data-panel="conf">学会発表</button>
+      </div>
+    </nav>
+
+    <!-- ▼ 自己紹介 -->
+    <section class="panel active" id="profile" role="tabpanel" aria-labelledby="tab-profile">
+      <h1>自己紹介</h1>
+      <h2>近藤 楓恋(Kondo Karen)</h2>
+
+      <table class="profile-table">
+        <tbody>
+          <tr>
+            <th scope="row">学籍番号</th>
+            <td>20123022</td>
+          </tr>
+          <tr>
+            <th scope="row">メール</th>
+            <td><a href="mailto:20123022@kaishi-pu.ac.jp">20123022@kaishi-pu.ac.jp</a></td>
+          </tr>
+          <tr>
+            <th scope="row">出身</th>
+            <td>新潟市中央区</td>
+          </tr>
+          <tr>
+            <th scope="row">趣味</th>
+            <td>アニメ、お酒</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ▼ 実習 I -->
+    <section class="panel" id="intern1" role="tabpanel" aria-labelledby="tab-intern1" hidden>
+      <h1>実習I 企業先(2024年度大学2年3期)</h1>
+      <h2>株式会社新潟人工研究所(新潟市中央区)</h2>
+      <h2>(担当教員:𠮷田 貴裕先生)</h2>
+
+      <h3>テーマ</h3>
+      <p>生成AI開発プロジェクト</p>
+
+      <h3>実習内容</h3>
+      <p>1週目: 技術トレーニング(地元紹介のシンプルウェブページ作成、生成 AI に関する教材開発、生成AI サービス比較分析など)</p>
+      <p>2週目: AI言語モデル（LLM）の学習プロセスを説明するパワーポイントスライドの作成、自動運転に関する中⾼生向け動画教材の台本作成、音楽生成AIプロジェクト</p>
+      <p>3週目: 俯瞰型レースゲーム開発プロジェクト、難読文字対応OCR実装プロジェクト</p>
+      <p>4週目: 画像生成AIプロジェクト、動画生成AIサービスの調査</p>
+      <p>5週目: 3Dモデル生成AIサービスの調査、自動走行機能付き俯瞰型レースゲーム開発プロジェクト</p>
+      <p>6週目: AIレッスン アイデア提案依頼書、最終報告会・まとめ</p>
+
+      <h3>成果</h3>
+      <p>生成AIを活用したプロジェクトに取り組み、動画生成AIサービスの調査および自動走行機能付きレースゲームの開発を行いました。
+動画生成AIの調査では、複数のサービスを実際に使用し、それぞれの特徴や実用性を比較・分析しました。その結果、用途に応じたサービス選定の重要性を理解し、実際に大学紹介動画やストーリー動画を制作する成果を得ました。
+また、レースゲーム開発では、生成AIを活用しながらプログラムを作成し、自動走行機能を実装しました。楕円形コースを一周完走する動作の実現に成功しましたが、周回精度に課題が残り、改善の必要性を明確にしました。
+これらの取り組みを通して、生成AIを活用した開発力に加え、試行錯誤を繰り返しながら課題解決に取り組む力を身につけることができました。</p>
+
+      <h3>ポスター</h3>
+      <div class="poster">
+        <figure class="figure-frame">
+          <img src="img/intern1-poster-1.png" alt="実習I(株式会社新潟人工研究所)の成果ポスター1枚目">
+        </figure>
+        <figure class="figure-frame">
+          <img src="img/intern1-poster-2.png" alt="実習I(株式会社新潟人工研究所)の成果ポスター2枚目">
+        </figure>
+        <a href="img/intern1-poster.pdf" download class="download-btn">PDF download</a>
+      </div>
+    </section>
+
+    <!-- ▼ 実習 II -->
+    <section class="panel" id="intern2" role="tabpanel" aria-labelledby="tab-intern2" hidden>
+      <h1>実習II 企業先(2025年度大学3年3期4期)</h1>
+      <h2>株式会社NSGソシアルサポート(新潟市中央区)</h2>
+      <h2>(担当教員:三上 喜貴先生)</h2>
+
+      <h3>テーマ</h3>
+      <p>AI活用を通した業務改善の検討と試作</p>
+
+      <h3>実習内容</h3>
+      <p>9月下旬〜10月上旬 ソシアルトレーニングの業務課題に取り組み、音声文字起こし,請求書発行チェック,アンケート集計,PDF化・名前チェック,求人情報入力チェックの作業を実施し,作業内容・マニュアルの良い点/改善点を整理した。
+総まとめとして、求人情報入力入力チェック,アンケート集計のマニュアル(Word)を作成した。(この作業はトライッツで実施)</p>
+      <p>10月中旬 実現可能な内容と挑戦したいテーマをもとに業務計画書を作成</p>
+      <p>10月下旬〜11月中旬 AIリテラシーおよび課題整理</p>
+      <p>11/12(水) 中間発表</p>
+      <p>11月下旬〜12月中旬 職務規定チャットボットの開発</p>
+      <p>12/25(木) 最終発表</p>
+
+      <h3>成果</h3>
+      <p>法人内のAI活用における課題解決を目的として、AIリテラシー調査の実施および職務規定AIチャットボットの開発に取り組みました。
+まず、職員を対象にアンケート調査を実施し、AIの利用経験や理解度、不安要因を分析しました。その結果、リテラシーのばらつきや「誤回答」「情報漏洩」への不安が活用の障壁となっていることを明確化しました。
+この課題を踏まえ、誰でも安心して利用できる環境づくりを目指し、職務規定に特化したAIチャットボットの試作を行いました。開発では、回答を規定本文に限定し、該当条文を明示することで信頼性を高める工夫を行いました。また、現場で頻出する質問をもとに設計することで、実用性の向上を図りました。
+その結果、職務規定に関する情報を迅速かつ正確に取得できる仕組みを構築し、業務効率化の可能性を示すことができました。</p>
+
+      <h3>ポスター</h3>
+      <div class="poster">
+        <figure class="figure-frame">
+          <img src="img/intern2-poster-1.png" alt="実習II(株式会社NSGソシアルサポート)の成果ポスター1枚目">
+        </figure>
+        <figure class="figure-frame">
+          <img src="img/intern2-poster-2.png" alt="実習II(株式会社NSGソシアルサポート)の成果ポスター2枚目">
+        </figure>
+        <a href="img/intern2-poster.pdf" download class="download-btn">PDF download</a>
+      </div>
+    </section>
+
+    <!-- ▼ ゼミ中間発表 -->
+    <section class="panel" id="zemi" role="tabpanel" aria-labelledby="tab-zemi" hidden>
+      <h1>ゼミ研究 中間発表</h1>
+
+      <h3>テーマ</h3>
+      <p>気候・訪日需要を可視化するAI観光ダッシュボードの開発と分析</p>
+
+      <h3>研究目的</h3>
+      <p>訪日外国人観光客数および気候に関する生データ（Raw Data）を、意味のある可視化、分析結果、意思決定支援情報へと変換するデータ駆動型のインタラクティブな観光分析ダッシュボードを開発し、日本の観光・宿泊業界の関係者によるデータに基づいた意思決定を支援することを目的とする。</p>
+
+      <h3>研究背景</h3>
+      <p>インバウンド観光需要の回復・増加</p>
+      <p>将来の観光需要を把握する必要性</p>
+      <p>気候条件も観光行動に関係する可能性</p>
+
+      <h3>発表資料</h3>
+      <figure class="figure-frame">
+        <a href="img/ゼミ中間発表資料_20123022.pdf">
+          <img src="img/0001.png" alt="ゼミ中間発表資料の表紙(1ページ目)">
+        </a>
+        <a href="img/ゼミ中間発表資料_20123022.pdf" download class="download-btn">PDF download</a>
+      </figure>
+    </section>
+
+    <!-- ▼ ゼミ最終発表(実施後に掲載) -->
+    <section class="panel" id="zemi-final" role="tabpanel" aria-labelledby="tab-zemi-final" hidden>
+      <h1>ゼミ研究 最終発表</h1>
+
+      <h3>テーマ</h3>
+      <p>気候・訪日需要を可視化するAI観光ダッシュボードの開発と分析</p>
+
+      <h3>研究目的</h3>
+      <p>訪日外国人観光客数および気候に関する生データ（Raw Data）を、意味のある可視化、分析結果、意思決定支援情報へと変換するデータ駆動型のインタラクティブな観光分析ダッシュボードを開発し、日本の観光・宿泊業界の関係者によるデータに基づいた意思決定を支援することを目的とする。</p>
+
+      <h3>研究背景</h3>
+      <p>インバウンド観光需要の回復・増加</p>
+      <p>将来の観光需要を把握する必要性</p>
+      <p>気候条件も観光行動に関係する可能性</p>
+
+      <h3>発表について</h3>
+      <p>最終発表は2027年2月5日(金)予定。実施後、このタブに発表資料と最終論文を掲載予定です。</p>
+    </section>
+
+    <!-- ▼ 学会発表 -->
+    <section class="panel" id="conf" role="tabpanel" aria-labelledby="tab-conf" hidden>
+      <h1>学会発表</h1>
+
+      <h3>STACLIM 2026</h3>
+
+      <h3>発表資料</h3>
+      <figure class="figure-frame">
+        <a href="img/STACLIM2026_STACLIM2026_FB_revision_Karen_Kondo (1).pdf">
+          <img src="img/STACLIM2026.png" alt="STACLIM2026発表資料の表紙(1ページ目)">
+        </a>
+        <a href="img/STACLIM2026_STACLIM2026_FB_revision_Karen_Kondo (1).pdf" download class="download-btn">PDF download</a>
+      </figure>
+
+      <table class="conf-table">
+        <tbody>
+          <tr><th scope="row">参加日時</th><td>2026年9月9日(水) 8:45 ～ 10:30(マレーシア時間)</td></tr>
+          <tr><th scope="row">時差</th><td>開催地は日本より 1 時間遅い</td></tr>
+          <tr><th scope="row">セッション</th><td>Session 3-2 先端・新興技術 (AET)</td></tr>
+          <tr><th scope="row">発表順</th><td>6 組中 4 番目</td></tr>
+          <tr><th scope="row">参加国</th><td>中国、イラン、マレーシアなどの参加者がいた</td></tr>
+          <tr><th scope="row">参加方法</th><td>当日は大学からオンラインで参加</td></tr>
+          <tr><th scope="row">発表後</th><td>発表と質疑応答の終了後、Zoom を退出</td></tr>
+          <tr><th scope="row">会場の状況</th><td>最初の 1 組のみ対面、他の発表者はオンライン</td></tr>
+          <tr><th scope="row">参加証明書</th><td>翌日、電子証明書がメールに添付されて届いた</td></tr>
+        </tbody>
+      </table>
+
+      <div class="abstract-box">
+        <h4>採択論文のアブストラクト</h4>
+        <p class="abstract-title">Analysis of the relationship between climate conditions and inbound tourism demand in Japan using an AI-assisted tourism dashboard (Kondo &amp; Mon)</p>
+        <p>JNTO の訪日外客統計と気候データ (2015 ～ 2025 年) を統合し、AI 支援ツールで開発したウェブ型ダッシュボードで、気候条件と訪日観光需要の関係を分析した。季節性・市場集中度 (HHI)・需要安定性・トレンド・将来需要予測の各モジュールを実装した。結果、春と秋に需要が大きく増える明確な季節パターンが見られ、良好な気候が旅行行動に影響していることが示唆された。また、少数の主要市場への来訪者の集中、市場ごとの需要安定性の差、コロナ禍後の力強い回復と今後の成長も示された。</p>
+        <p class="keywords">Keywords: Climate Conditions; Climate Adaptation; Sustainable Tourism; Artificial Intelligence; Tourism Analytics Dashboard; Inbound Tourism; Decision Support System</p>
+      </div>
+        
+      <h3 class="mt-lg">参加証明書</h3>
+      <img src="img/Certificate Karen Kondo.png" alt="参加証明書">
+
+      <h3 class="mt-lg">STACLIM2026　発表の振り返り</h3>
+      <h4>1. 発表の様子</h4>
+      <p>夏休み前までに取り組んだ研究内容を中心に発表した。</p>
+      <ul>
+      <li>AI支援型観光ダッシュボードの概要</li>
+      <li>訪日外国人旅行者数の季節性・推移</li>
+      <li>国・地域別の市場構成</li>
+      <li>気候条件と観光需要の関係</li>
+      <li>時系列分解</li>
+      <li>EEMD（Ensemble Empirical Mode Decomposition）</li>
+      </ul>
+
+      <h4>2. 質疑応答</h4>
+      <p>事前に先生がAIを利用して想定質問を作成し、28個の質問リストにまとめていただいた。当日は、その質問リストをチャットで共有していただき、実際の質疑応答に活用した。</p>
+      <ul>
+        <li>実際に質問された内容：If the correlation is so weak, why is climate included in your research?(相関関係に関すること)</li>
+        <li>回答：Climate may affect different countries, seasons, and travel periods differently. A single overall correlation may hide these differences. Therefore, we want to investigate climate together with other factors in future research.(気候が国、季節、旅行時期に及ぼす影響はそれぞれ異なる可能性があります。単一の全体的な相関関係だけでは、こうした違いが見落とされてしまうかもしれません。そのため、今後の研究では、気候を他の要因と併せて調査したいと考えています。)</li>
+      </ul>
+
+      <h4>3. 発表を通して感じたこと、気づき</h4>
+      <ul>
+        <li>Zoomの操作は、就職活動や昨年度の臨地実務実習でも使用していたため、問題なく行うことができた。</li>
+        <li>事前に作成した動画を使用したことで、発表自体はスムーズに行うことができた。</li>
+        <li>英語で質問を聞き取り、回答することの難しさを感じた。</li>
+        <li>他の参加者の発表を聞く際には、Google翻訳を使用して日本語に訳しながら内容を聞いた。</li>
+        <li>発表を通して、自分自身でもまだ十分に理解できていない研究内容があることに気づいた。そのため、卒業論文の制作に向けて、研究内容や分析手法についてさらに理解を深める必要があると感じた。</li>
+      </ul>
+
+
+      <h3 class="mt-lg">経営情報学会 2026</h3>
+
+      <h3>発表資料</h3>
+      <figure class="figure-frame">
+        <a href="img/学会発表スライド_経営情報学会2026 (完成版).pdf">
+          <img src="img/経営情報学会2026.png" alt="経営情報学会2026発表資料の表紙(1ページ目)">
+        </a>
+        <a href="img/学会発表スライド_経営情報学会2026 (完成版).pdf" download class="download-btn">PDF download</a>
+      </figure>
+
+      <table class="conf-table">
+        <tbody>
+          <tr><th scope="row">大会</th><td>一般社団法人 経営情報学会 2026 年 全国研究発表大会</td></tr>
+          <tr><th scope="row">テーマ</th><td>フロンティア AI と社会</td></tr>
+          <tr><th scope="row">セッション</th><td>経営戦略・社会課題解決</td></tr>
+          <tr><th scope="row">発表順</th><td>4組中4番目</td></tr>
+          <tr><th scope="row">論文</th><td>AI が拓く観光経営情報基盤</td></tr>
+          <tr><th scope="row">日程</th><td>2026年11月22日(日)14:30〜15:00</td></tr>
+          <tr><th scope="row">場所</th><td>沖縄コンベンションセンター (沖縄県宜野湾市真志喜 4-3-1)</td></tr>
+          <tr><th scope="row">発表方法</th><td>口頭発表 (対面)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="abstract-box">
+        <h4>論文の要旨</h4>
+        <p class="abstract-title">AI が拓く観光経営情報基盤：気候データを統合した訪日インバウンド需要ダッシュボードの構築</p>
+        <p class="abstract-authors">近藤 楓恋・Pann Yu Mon(開志専門職大学 情報学部)</p>
+        <p>本研究では、訪日観光需要と気候条件の関係を探索的に分析するため、観光統計と気候情報を統合した AI 支援型観光分析ダッシュボードを構築した。2015 年から 2025 年までの月別訪日外客数と、月別平均気温・降水量を統合し、国・地域別の需要、季節性、市場集中度、需要安定性、長期トレンド、時系列分解および EEMD による分析機能を実装した。分析の結果、訪日需要は COVID-19 による大幅な減少後、2023 年以降に急速に回復し、2025 年には約 4,134 万人に達した。また、2025 年は 4 ～ 5 月が年間月平均を連続して上回る最長の人気時期となった。上位 5 市場は全訪日客の 75.3% を占め、HHI は約 1,416 であった。一方、気温と訪問者数の単純相関は r=0.01 であり、気温のみでは需要を十分に説明できないことが示唆された。今後は経済状況、為替、祝日、航空接続、政策等を含む多変量分析と、EEMD を用いた時系列分析・予測モデル評価を進める。</p>
+      </div>
+
+      <h3 class="mt-lg">経営情報学会2026　発表の振り返り</h3>
+
+      <h4>1. 発表の様子</h4>
+      <p>STACLIM2026同様、夏休み前までに取り組んだ研究内容を中心に発表した。</p>
+      <ul>
+        <li>AI支援型観光ダッシュボードの概要:JNTOの訪日外客統計と気象庁の気温・降水量(2015〜2025年の月別)を統合し、世界地図・国別ランキング・分析タブを一つの画面で見られるようにした。利用者別(観光担当者、宿泊施設、研究者、データ分析者)にビューを設計した。</li>
+        <li>訪日外国人旅行者数の季節性・推移:2025年は約4,134万人。月別の割合は7.6〜9.1%の範囲で、年間を通して需要は比較的平らだった。月平均を上回る期間(人気時期)は4〜5月だった。</li>
+        <li>国・地域別の市場構成:2025年は韓国が22.9%で1位、上位5市場で75.3%を占めた。市場の集中度(HHI)は約1,416だった。</li>
+        <li>気候条件と観光需要の関係:出発国の平均気温・降水量と訪日客数の相関は、ほぼ見られなかった(2025年の国別でr=−0.043、−0.065)。</li>
+        <li>時系列分解:韓国を例に、トレンド・季節性・残差に分けて確認した。</li>
+        <li>EEMD(Ensemble Empirical Mode Decomposition):韓国の月次訪日客数を複数の成分に分け、時間スケールごとの変動を見た。</li>
+      </ul>
+      <p>発表の感想は、とても緊張したが、最後までやりきった。質問よりコメントが多かった。</p>
+
+      <h4>2. もらった反応</h4>
+      <ul>
+        <li>学生ならではのAIダッシュボードが面白い。</li>
+        <li>気温・降水量にこだわっている印象がある。</li>
+        <li>予測モデルでの対象者情報などについて、コメントがあった。</li>
+      </ul>
+
+      <h4>3. 発表を通して感じたこと・気づき</h4>
+      <p>いただいたコメントを受けて、論文に向けて次の点を整理した。</p>
+      <ul>
+        <li>予測モデルの対象者を明確にする:NN・ARIMA・SVMで予測するときは、誰の何のための予測なのかを先に決める。</li>
+        <li>気候以外の要因も検討する:気温と降水量だけでは訪日客数を説明しにくかったため、為替、出発国の経済状況、航空接続、ビザ政策なども変数として検討する。</li>
+        <li>分析の限界を整理する:EEMDの再構成誤差、2026年の部分データ(1〜3月のみ)の扱い、利用者による評価、クラスタ名の見直しを、論文の中で限界として書く。</li>
+      </ul>
+
+      <h4>4. 今後の研究</h4>
+      <p>研究は一区切りとし、今後は論文の制作に取り組む。論文では、上の限界の整理と、今後の課題(予測モデル、多言語版の対応、都道府県別への拡張)を中心にまとめる。</p>
+
+    </section>
+
+    <!-- ▼ 戻る -->
+    <div class="back-button">
+      <a href="index.html#tab-2025" class="back-link">Back to Lab / 研究室に戻る</a>
+    </div>
+
+  </div>
+
+  <script>
+"use strict";
+
+/* ▼ タブ制御(role="tablist" / roving tabindex / 矢印キー対応) */
+const tabs = Array.from(document.querySelectorAll(".tab-btn"));
+const panels = {
+  "profile": document.getElementById("profile"),
+  "intern1": document.getElementById("intern1"),
+  "intern2": document.getElementById("intern2"),
+  "zemi": document.getElementById("zemi"),
+  "zemi-final": document.getElementById("zemi-final"),
+  "conf": document.getElementById("conf")
+};
+
+function activateTab(tab, setFocus) {
+  tabs.forEach((t) => {
+    const selected = t === tab;
+    t.setAttribute("aria-selected", String(selected));
+    t.tabIndex = selected ? 0 : -1;
+    const panel = panels[t.dataset.panel];
+    panel.classList.toggle("active", selected);
+    panel.hidden = !selected;
+  });
+
+  if (setFocus) tab.focus();
+}
+
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => activateTab(tab, false));
+  tab.addEventListener("keydown", (e) => {
+    const idx = tabs.indexOf(tab);
+    let target = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") target = tabs[(idx + 1) % tabs.length];
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") target = tabs[(idx - 1 + tabs.length) % tabs.length];
+    else if (e.key === "Home") target = tabs[0];
+    else if (e.key === "End") target = tabs[tabs.length - 1];
+    if (target) {
+      e.preventDefault();
+      activateTab(target, true);
+    }
+  });
+});
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
